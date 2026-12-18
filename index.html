@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jadwal Upload</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3fd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Jadwal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--tx:#14202e;--mut:#5d6b7c;--bd:#d9dfe7;--ac:#1f3fd1;--acx:#fff;--ok:#12805c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151d;--card:#18212c;--tx:#eaf0f7;--mut:#93a1b3;--bd:#2a3644;--ac:#7b93ff;--acx:#0b1030;--ok:#3ccf9b}}
+:root[data-theme="dark"]{--bg:#0f151d;--card:#18212c;--tx:#eaf0f7;--mut:#93a1b3;--bd:#2a3644;--ac:#7b93ff;--acx:#0b1030;--ok:#3ccf9b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:0 14px calc(84px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -14px 12px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top b{font-size:18px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.top select{margin:0;max-width:62%;padding:8px;border-radius:10px;font-size:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:21}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav .tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px;border-radius:12px;background:none;color:var(--mut)}
+.nav .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .tab.on{background:none;color:var(--ac)}
+h1{font-size:26px;line-height:1.15;font-weight:800;margin:6px 0 14px;letter-spacing:-.02em}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:14px}
+.tab{flex:1;border:0;background:none;color:var(--mut);font:600 14px inherit;font-family:inherit;padding:9px;border-radius:9px;cursor:pointer}
+.tab.on{background:var(--ac);color:var(--acx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.bar{height:10px;border-radius:6px;background:var(--bd);margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .3s}
+small{color:var(--mut)}
+.dh{font-weight:800;margin-bottom:6px}.dh.now{color:var(--ac)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)}
+.ck{width:30px;height:30px;border-radius:8px;border:2px solid var(--bd);background:none;color:transparent;font-size:16px;cursor:pointer;flex:none}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip{border-left:5px solid var(--c);padding-left:8px;font-weight:600;flex:1}
+.tm{color:var(--mut);font-variant-numeric:tabular-nums}
+.lnk{border:0;background:none;color:var(--ac);font:600 13px inherit;font-family:inherit;cursor:pointer;padding:6px}
+.x{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:2px 6px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f .w{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--mut)}
+input,select{width:100%;margin-top:3px;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.go{width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:var(--ac);color:var(--acx);font:800 15px inherit;font-family:inherit;cursor:pointer}
+.g4{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.pc{background:var(--card);border:1px solid var(--bd);border-top:5px solid var(--c);border-radius:12px;padding:10px 12px}
+.pc b{display:block}.pc span{font-size:13px;color:var(--mut);display:block}
+.lg{padding:10px 0;border-top:1px solid var(--bd);display:flex;gap:8px;align-items:flex-start}
+.lg div{flex:1;min-width:0;overflow-wrap:anywhere}
+.rb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bd);color:inherit;font:inherit;padding:8px 0;cursor:pointer}
+.dl{padding:0 0 8px 18px}.pl{padding:6px 0;border-top:1px dashed var(--bd)}
+textarea{width:100%;margin-top:8px;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:12px/1.4 ui-monospace,Menlo,monospace}
+textarea:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><b>Jadwal upload</b><div id="fb"></div></header>
+<nav class="nav"><button class="tab" data-t="post"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Terjadwal</button><button class="tab" data-t="slot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jam kosong</button><button class="tab" data-t="rekap"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Rekap</button></nav>
+<div id="v"></div>
+</main>
+<script>
+const P={YouTube:'#e5322d',Facebook:'#1877f2',Shopee:'#ee4d2d',TikTok:'#0aa89a'};
+const D=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const KEY='jadwal-rekap-upload-v1';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
+const nf=n=>Number(n||0).toLocaleString('id-ID');
+let S,tab='post',range='all',pre='TikTok',preA=null,fa='',op={},rsw=false,eid=null,showPast=false,kd=today(),padd={},sy='pending',ref=null,busy=false,more=false,tmr=null;
+function seed(){
+ const a=[[0,'TikTok','19:00'],[0,'Shopee','12:00'],[1,'YouTube','18:00'],[1,'Facebook','20:00'],[2,'TikTok','19:00'],[2,'Shopee','12:00'],[3,'Facebook','20:00'],[3,'TikTok','12:00'],[4,'YouTube','18:00'],[4,'TikTok','19:00'],[5,'TikTok','11:00'],[5,'Shopee','19:00'],[5,'Facebook','20:00']];
+ return fix({slots:a.map((x,i)=>({id:'s'+i,day:x[0],p:x[1],time:x[2]})),done:{},logs:[],n:100});
+}
+const CNT={YouTube:4,Facebook:3,Shopee:1,TikTok:3};
+function fix(s){
+ if(!s.acc){
+  s.acc=[];Object.keys(CNT).forEach(p=>{for(let i=1;i<=CNT[p];i++)s.acc.push({id:p[0]+i,p:p,n:p+' '+i})});
+  const c={};
+  s.slots.forEach(x=>{const L=s.acc.filter(a=>a.p===x.p);c[x.p]=c[x.p]||0;x.a=L[c[x.p]%L.length].id;c[x.p]++});
+  s.acc.forEach((a,i)=>{if(!s.slots.some(x=>x.a===a.id)){const r=s.slots.find(x=>x.p===a.p);s.slots.push({id:'s'+(s.n++),day:(1+i*2)%7,p:a.p,a:a.id,time:r?r.time:'18:00'})}});
+  s.logs.forEach(l=>{l.a=(s.acc.find(a=>a.p===l.p)||{}).id});
+ }
+ Object.keys(CNT).forEach(p=>{for(let i=1;i<=CNT[p];i++){const id=p[0]+i;if(!s.acc.some(a=>a.id===id)){s.acc.push({id:id,p:p,n:p+' '+i});const r=s.slots.find(x=>x.p===p);s.slots.push({id:'s'+(s.n++),day:(1+i*2)%7,p:p,a:id,time:r?r.time:'18:00'})}}});
+ if(!s.posts){
+    const Q=[];
+  s.posts=Q.map((x,i)=>({id:'p'+(i+1),date:x[0],time:x[1],p:'Facebook',a:'F1',t:x[2],done:false}));
+ }
+ if(!s.off)s.off={};
+ if(!s.p2){
+  s.p2=1;
+  const R=[];
+  R.forEach((x,i)=>s.posts.push({id:'r'+(i+1),date:x[0],time:x[1],p:'Facebook',a:'F1',t:x[2],done:false}));
+ }
+ return s;
+}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}S=S&&S.slots?fix(S):seed()}
+function save(){if(sy!=='pending')S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+const opts=sel=>Object.keys(P).map(p=>`<option${p===sel?' selected':''}>${p}</option>`).join('');
+const accName=id=>(S.acc.find(a=>a.id===id)||{n:''}).n;
+const accOpts=(p,sel)=>S.acc.filter(a=>a.p===p).map(a=>`<option value="${a.id}"${a.id===sel?' selected':''}>${esc(a.n)}</option>`).join('');
+const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const fd=s=>{const d=new Date(s+'T00:00');return d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear()};
+const dayDate=(w,i)=>{const d=new Date(w+'T00:00');d.setDate(d.getDate()+i);return iso(d)};
+const fp=()=>(S.acc.find(a=>a.id===fa)||{}).p;
+function vJ(){
+ const w=mon(new Date()),td=(new Date().getDay()+6)%7;
+ const SL=S.slots.filter(s=>!fa||s.a===fa),done=SL.filter(s=>S.done[w+':'+s.id]).length,tot=SL.length;
+ let h=`<div class="card"><b>Minggu ini</b><br><small>${fd(w)} sampai ${fd(dayDate(w,6))}</small><div class="bar"><i style="width:${tot?done/tot*100:0}%"></i></div><small>${done} dari ${tot} slot sudah diupload. Tercentang otomatis saat jam upload lewat, dan mulai kosong lagi tiap minggu.</small></div>`;
+ D.forEach((n,i)=>{
+  const L=SL.filter(s=>s.day===i).sort((a,b)=>a.time.localeCompare(b.time));
+  h+=`<div class="card"><div class="dh${i===td?' now':''}">${n}, ${fd(dayDate(w,i))}${i===td?' (hari ini)':''}</div>`+(L.length?L.map(s=>`<div class="row"><button class="ck${S.done[w+':'+s.id]?' on':''}" data-a="done" data-id="${s.id}" aria-label="Tandai sudah upload">✓</button><span class="chip" style="--c:${P[s.p]}">${esc(accName(s.a))}</span><span class="tm">${s.time}</span><button class="lnk" data-a="log" data-p="${s.p}" data-ac="${s.a}">Catat hasil</button><button class="x" data-a="del" data-id="${s.id}" aria-label="Hapus slot">×</button></div>`).join(''):'<small>Belum ada slot. Tambahkan di bawah.</small>')+'</div>';
+ });
+ h+=`<div class="card"><div class="dh">Tambah slot</div><div class="f"><label>Hari<select id="sd">${D.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label>Platform<select id="sp">${opts(fp()||'YouTube')}</select></label><label>Akun<select id="sa">${accOpts(fp()||'YouTube',fa)}</select></label><label>Jam<input id="st" type="time" value="19:00"></label></div><button class="go" data-a="addslot">Tambah slot</button></div>`;
+ h+=`<div class="card"><div class="dh">Nama akun</div>${S.acc.map(a=>`<label>${a.p}<input data-acc="${a.id}" value="${esc(a.n)}"></label>`).join('')}<small>Ganti dengan nama akun aslimu.</small></div>`;
+ return h;
+}
+function inRange(l){
+ if(range==='all')return true;
+ if(range==='month')return l.date.slice(0,7)===today().slice(0,7);
+ return mon(new Date(l.date+'T00:00'))===mon(new Date());
+}
+const accCard=()=>`<div class="card"><div class="dh">Nama akun</div>${S.acc.map(a=>`<label>${a.p}<input data-acc="${a.id}" value="${esc(a.n)}"></label>`).join('')}<small>Ganti dengan nama akun aslimu.</small></div>`;
+const bkCard=()=>`<div class="card"><div class="dh">Cadangan data</div><small id="sy" style="display:block;margin-bottom:6px;color:var(--ok)">${esc(info.m||'Menghubungkan penyimpanan otomatis...')}</small><small>Salin kode cadangan dan simpan di catatan atau WhatsApp. Untuk memulihkan data, misalnya di HP lain, tempel kodenya di kotak ini.</small><textarea id="bk" rows="4" placeholder="Kode cadangan muncul di sini"></textarea><div class="f"><button class="go" data-a="bk">Buat dan salin kode</button><button class="go" data-a="rs">Pulihkan dari kode</button></div><small id="bm"></small></div>`;
+const MB={jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,agt:7,sep:8,okt:9,nov:10,des:11};
+function parseSched(txt){
+ const ok=[],bad=[],now=new Date();let date=null,typ='';
+ txt.split(/\r?\n/).forEach(raw=>{
+  const ln=raw.replace(/[*_~]/g,'').trim();if(!ln)return;
+  const tm=ln.match(/^[-•–·\s]*(\d{1,2})[.:](\d{2})\b\s*(?:WIB|WITA|WIT)?\s*[-–:]?\s*(.*)$/i);
+  if(tm){
+   let t=(tm[3]||'').trim();const h=+tm[1],mi=+tm[2];
+   if(!date||h>23||mi>59||!t){bad.push(ln);return}
+   if(typ&&!/^(reel|foto|video|story|carousel)\b/i.test(t))t=typ+' '+t;
+   t=t[0].toUpperCase()+t.slice(1);
+   ok.push({date:date,time:pad(h)+':'+pad(mi),t:t});return;
+  }
+  const hm=ln.match(/(\d{1,2})\s+(jan|feb|mar|apr|mei|jun|jul|agu|agt|sep|okt|nov|des)[a-z]*\.?(?:\s+(\d{4}))?/i);
+  if(hm){
+   const d=+hm[1],m=MB[hm[2].toLowerCase()],y=hm[3]?+hm[3]:now.getFullYear();
+   let dt=new Date(y,m,d);
+   if(!hm[3]&&now-dt>180*864e5)dt=new Date(y+1,m,d);
+   if(dt.getDate()!==d){bad.push(ln);date=null;return}
+   date=iso(dt);
+   const ty=ln.match(/\b(reel|foto|video|story|carousel)\b/i);
+   typ=ty?ty[1][0].toUpperCase()+ty[1].slice(1).toLowerCase():'';
+   return;
+  }
+  bad.push(ln);
+ });
+ return{ok:ok,bad:bad};
+}
+const pasteCard=()=>`<div class="card"><div class="dh">Tempel jadwal</div><small>Salin jadwal dari WhatsApp lalu tempel di sini. Aplikasi membaca tanggal, jam, dan isi postingannya.</small><textarea id="pz" rows="6" placeholder="*Rabu 23 Des - 4 reel:*&#10;- 05.44 WIB - mulberry merah, Good morning"></textarea><div class="f"><label>Platform<select id="zp">${opts(fp()||'Facebook')}</select></label><label>Akun<select id="za">${accOpts(fp()||'Facebook',fa||'F1')}</select></label></div><button class="go" data-a="paste">Baca dan tambahkan</button><small id="pm" style="display:block;margin-top:6px">${esc(parseSched.msg||'')}</small></div>`;
+const editRow=x=>`<div class="row" style="display:block"><div class="f"><label>Tanggal<input id="edd" type="date" value="${x.date}"></label><label>Jam<input id="edt" type="time" value="${x.time}"></label><label class="w">Isi postingan<input id="edj" type="text" value="${esc(x.t)}"></label><label class="w">Akun<select id="eda">${S.acc.map(a=>`<option value="${a.id}"${a.id===x.a?' selected':''}>${a.p}: ${esc(a.n)}</option>`).join('')}</select></label></div><div class="f"><button class="go" data-a="psave" data-id="${x.id}">Simpan</button><button class="go" data-a="pcancel" style="background:var(--bd);color:var(--tx)">Batal</button></div></div>`;
+function vK(){
+ const d=kd,t=today(),nowH=new Date().getHours();
+ const L=S.posts.filter(x=>x.date===d&&(!fa||x.a===fa));
+ const dn=D[(new Date(d+'T00:00').getDay()+6)%7];
+ let free=0,rows='';
+ for(let h=0;h<24;h++){
+  const q=L.filter(x=>+x.time.slice(0,2)===h).sort((a,b)=>a.time.localeCompare(b.time));
+  const past=d<t||(d===t&&h<nowH);let c;
+  if(q.length)c=q.map(x=>`<div><span class="tm">${x.time}</span> ${esc(x.t)}<br><small style="color:${P[x.p]}">${esc(accName(x.a))}${x.done?', sudah tayang':''}</small></div>`).join('');
+  else{if(!past)free++;c=past?'<small>Lewat</small>':`<button class="lnk" data-a="kadd" data-t="${pad(h)}:00" style="color:var(--ok)">Kosong, tambah di jam ini</button>`}
+  rows+=`<div class="row" style="${q.length||!past?'':'opacity:.5'}"><b class="tm" style="width:46px">${pad(h)}.00</b><div style="flex:1">${c}</div></div>`;
+ }
+ return `<div class="card"><div class="f"><label>Tanggal<input id="kd" type="date" value="${d}"></label><div style="display:flex;gap:8px;align-items:end"><button class="go" style="margin:0" data-a="kprev" aria-label="Hari sebelumnya">\u2039</button><button class="go" style="margin:0" data-a="knext" aria-label="Hari berikutnya">\u203a</button></div></div><small style="display:block;margin-top:8px">${dn}, ${fd(d)}</small></div><div class="card"><b style="font-size:22px">${free}</b> jam kosong<small style="display:block;margin-bottom:6px">${fa?'Akun: '+esc(accName(fa)):'Pilih satu akun di bagian atas untuk melihat jam kosong per akun. Sekarang semua akun digabung.'}</small>${rows}</div>`;
+}
+function vP(){
+ const L=S.posts.filter(x=>!fa||x.a===fa).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const dn=d=>D[(new Date(d+'T00:00').getDay()+6)%7],k=L.filter(x=>x.done).length;
+ let h=`<div class="card"><b>Postingan terjadwal</b><div class="bar"><i style="width:${L.length?k/L.length*100:0}%"></i></div><small>${L.length-k} postingan belum tayang. Yang sudah tayang dihapus otomatis 1 hari setelah jamnya.</small></div>`;
+ const AI=L.filter(x=>x.done),LP=L.filter(x=>!x.done),DS=[...new Set(LP.map(x=>x.date))];if(AI.length)h+=`<button class="go" style="background:var(--card);color:var(--ac);border:1px solid var(--bd);margin:0 0 10px" data-a="past">${showPast?'Sembunyikan':'Lihat'} yang sudah tayang (${AI.length})</button>`;if(showPast&&AI.length)h+=`<div class="card"><div class="dh">Sudah tayang</div><small>Dihapus otomatis 1 hari setelah jam tayang. Ketuk centang untuk mengembalikan.</small>${AI.map(x=>`<div class="row"><button class="ck on" data-a="pdone" data-id="${x.id}" aria-label="Batalkan status tayang">✓</button><span class="chip" style="--c:${P[x.p]}">${esc(x.t)}<br><small>${fd(x.date)}, ${x.time}</small></span></div>`).join('')}</div>`;DS.forEach(d=>{const q=LP.filter(x=>x.date===d);
+  h+=`<div class="card"><div class="dh${d===today()?' now':''}">${dn(d)}, ${fd(d)} (${q.length} postingan)</div>`+q.map(x=>eid===x.id?editRow(x):`<div class="row"><button class="ck${x.done?' on':''}" data-a="pdone" data-id="${x.id}" aria-label="Tandai sudah tayang">✓</button><span class="chip" style="--c:${P[x.p]}">${esc(x.t)}<br><small>${esc(accName(x.a))}</small></span><span class="tm">${x.time}</span><button class="lnk" data-a="pedit" data-id="${x.id}">Ubah</button><button class="x" data-a="pdel" data-id="${x.id}" aria-label="Hapus postingan">×</button></div>`).join('')+'</div>';});
+ const tp=`<div class="card"><div class="dh">Tambah postingan</div><div class="f"><label>Tanggal<input id="pd" type="date" value="${padd.d||today()}"></label><label>Jam<input id="pt" type="time" value="${padd.t||'19:00'}"></label><label>Platform<select id="pp">${opts(fp()||'Facebook')}</select></label><label>Akun<select id="pa">${accOpts(fp()||'Facebook',fa)}</select></label><label class="w">Isi postingan<input id="pj" type="text" placeholder="Contoh: Reel sungai sore"></label></div><button class="go" data-a="addpost">Tambah postingan</button></div>`;
+ return tp+h+accCard()+bkCard();
+}
+function vR(){
+ const L=S.posts.filter(x=>inRange(x)&&!x.done&&(!fa||x.a===fa)),dn=d=>D[(new Date(d+'T00:00').getDay()+6)%7];
+ let h=`<div class="card"><label>Periode<select id="rg"><option value="week"${range==='week'?' selected':''}>Minggu ini</option><option value="month"${range==='month'?' selected':''}>Bulan ini (${BL[new Date().getMonth()]} ${new Date().getFullYear()})</option><option value="all"${range==='all'?' selected':''}>Semua</option></select></label></div>`;
+ h+=`<div class="card"><b style="font-size:22px">${L.length}</b> postingan belum tayang</div>`;
+ const A=S.acc.filter(a=>L.some(x=>x.a===a.id));
+ h+=A.length?A.map(a=>{const q=L.filter(x=>x.a===a.id),ds=[...new Set(q.map(x=>x.date))].sort();
+  return `<div class="card"><div class="dh" style="color:${P[a.p]}">${esc(a.n)} (${a.p})</div><small>${q.length} postingan belum tayang</small>`+ds.map(d=>{const z=q.filter(x=>x.date===d);const k=a.id+'|'+d,o=op[k];return `<button class="rb" data-a="tog" data-k="${k}" aria-expanded="${o?'true':'false'}"><span style="flex:1">${o?'▾':'▸'} ${dn(d)}, ${fd(d)}</span><b style="font-size:22px">${z.length}</b><small>postingan</small></button>`+(o?`<div class="dl">${z.slice().sort((x,y)=>x.time.localeCompare(y.time)).map(x=>`<div class="pl"><span class="tm">${x.time}</span> ${esc(x.t)}</div>`).join('')}</div>`:'')}).join('')+'</div>'}).join(''):'<div class="card"><small>Tidak ada postingan yang belum tayang di periode ini.</small></div>';
+ return h;
+}
+function vR_prev(){
+ const L=S.posts.filter(x=>inRange(x)&&(!fa||x.a===fa)),dn=d=>D[(new Date(d+'T00:00').getDay()+6)%7];
+ let h=`<div class="card"><label>Periode<select id="rg"><option value="week"${range==='week'?' selected':''}>Minggu ini</option><option value="month"${range==='month'?' selected':''}>Bulan ini (${BL[new Date().getMonth()]} ${new Date().getFullYear()})</option><option value="all"${range==='all'?' selected':''}>Semua</option></select></label></div>`;
+ h+=`<div class="card"><b style="font-size:22px">${L.length}</b> postingan, ${L.filter(x=>x.done).length} sudah tayang</div><div class="card"><div class="dh">Jumlah per tanggal</div>`;
+ const ds=[...new Set(L.map(x=>x.date))].sort();
+ h+=ds.length?ds.map(d=>{const q=L.filter(x=>x.date===d),by={};q.forEach(x=>by[x.a]=(by[x.a]||0)+1);return `<div class="row"><div style="flex:1"><b>${dn(d)}, ${fd(d)}</b><br><small>${Object.keys(by).map(id=>esc(accName(id))+': '+by[id]).join(', ')}. ${q.filter(x=>x.done).length} sudah tayang.</small></div><b style="font-size:22px">${q.length}</b><small>postingan</small></div>`}).join(''):'<small>Belum ada postingan di periode ini.</small>';
+ return h+'</div>';
+}
+function vR_old(){
+ const L=S.logs.filter(l=>inRange(l)&&(!fa||l.a===fa)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ let h=`<div class="card"><div class="dh">Catat upload</div><div class="f"><label>Tanggal<input id="ld" type="date" value="${today()}"></label><label>Platform<select id="lp">${opts(pre)}</select></label><label class="w">Akun<select id="la">${accOpts(pre,preA)}</select></label><label class="w">Judul atau produk<input id="lt" type="text" placeholder="Contoh: Review tas kulit"></label><label>Views<input id="lv" type="number" inputmode="numeric" min="0"></label><label>Like dan komentar<input id="ll" type="number" inputmode="numeric" min="0"></label><label>Pesanan atau klik<input id="ls" type="number" inputmode="numeric" min="0"></label><label>Link<input id="lk" type="url" placeholder="https://"></label></div><button class="go" data-a="addlog">Simpan catatan</button></div>`;
+ h+=`<div class="card"><label>Tampilkan rekap<select id="rg"><option value="week"${range==='week'?' selected':''}>Minggu ini</option><option value="month"${range==='month'?' selected':''}>Bulan ini (${BL[new Date().getMonth()]} ${new Date().getFullYear()})</option><option value="all"${range==='all'?' selected':''}>Semua</option></select></label></div><div class="g4">`;
+ Object.keys(P).filter(p=>!fa||fp()===p).forEach(p=>{
+  const q=L.filter(l=>l.p===p),sm=(z,k)=>z.reduce((a,l)=>a+(+l[k]||0),0),ln=(n,z)=>`<span>${esc(n)}: ${z.length} upload, ${nf(sm(z,'v'))} views, ${nf(sm(z,'s'))} pesanan</span>`,A=S.acc.filter(a=>a.p===p&&(!fa||a.id===fa));
+  h+=`<div class="pc" style="--c:${P[p]}"><b>${p}</b><span>${q.length} upload, ${nf(sm(q,'v'))} views, ${nf(sm(q,'l'))} like, ${nf(sm(q,'s'))} pesanan</span>`+(A.length>1?A.map(a=>ln(a.n,q.filter(l=>l.a===a.id))).join(''):'')+'</div>';
+ });
+ h+=`</div><div class="card"><div class="dh">Riwayat (${L.length})</div>`;
+ h+=L.length?L.map(l=>`<div class="lg"><div><b style="color:${P[l.p]}">${esc(accName(l.a)||l.p)}</b> ${esc(l.t)||'Tanpa judul'}<br><small>${fd(l.date)}, ${nf(l.v)} views, ${nf(l.l)} like, ${nf(l.s)} pesanan${/^https?:\/\//.test(l.k)?`, <a href="${esc(l.k)}" target="_blank" rel="noopener">buka link</a>`:''}</small></div><button class="x" data-a="dellog" data-id="${l.id}" aria-label="Hapus catatan">×</button></div>`).join(''):'<small>Belum ada catatan di periode ini. Isi formulir di atas setelah kamu upload.</small>';
+ return h+'</div>';
+}
+function auto(){
+ const n=new Date(),w=mon(n);let ch=false;
+ S.posts.forEach(x=>{if(!x.done&&!x.off&&new Date(x.date+'T'+x.time)<=n){x.done=true;ch=true}});
+ S.slots.forEach(s=>{const k=w+':'+s.id;if(!S.done[k]&&!S.off[k]&&new Date(dayDate(w,s.day)+'T'+s.time)<=n){S.done[k]=1;ch=true}});
+ const cut=n-864e5,nb=S.posts.length;S.posts=S.posts.filter(x=>!(x.done&&new Date(x.date+'T'+x.time)<cut));if(S.posts.length!==nb)ch=true;
+ if(ch)save();
+ return ch;
+}
+function render(){
+ auto();
+ $('#fb').innerHTML=`<select id="fa" aria-label="Tampilkan akun"><option value="">Semua akun</option>${S.acc.map(a=>`<option value="${a.id}"${a.id===fa?' selected':''}>${a.p}: ${esc(a.n)}</option>`).join('')}</select>`;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ $('#v').innerHTML=tab==='slot'?vK():tab==='post'?vP():vR();
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.tab');
+ if(t){tab=t.dataset.t;render();return}
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,id=b.dataset.id,w=mon(new Date());
+ if(a==='done'){const k=w+':'+id;if(S.done[k]){delete S.done[k];S.off[k]=1}else{S.done[k]=1;delete S.off[k]}}
+ else if(a==='del'){S.slots=S.slots.filter(s=>s.id!==id)}
+ else if(a==='log'){pre=b.dataset.p;preA=b.dataset.ac;tab='rekap';render();window.scrollTo(0,0);return}
+ else if(a==='addslot'){S.slots.push({id:'s'+(S.n++),day:+$('#sd').value,p:$('#sp').value,a:$('#sa').value,time:$('#st').value||'12:00'})}
+ else if(a==='addlog'){const d=$('#ld').value||today();pre=$('#lp').value;preA=$('#la').value;S.logs.push({id:S.n++,date:d,p:pre,a:preA,t:$('#lt').value.trim(),v:+$('#lv').value||0,l:+$('#ll').value||0,s:+$('#ls').value||0,k:$('#lk').value.trim()})}
+ else if(a==='dellog'){S.logs=S.logs.filter(l=>String(l.id)!==id)}
+ else if(a==='pdone'){const x=S.posts.find(p=>p.id===id);if(x){x.done=!x.done;x.off=!x.done}}
+ else if(a==='pdel'){S.posts=S.posts.filter(p=>p.id!==id)}
+ else if(a==='pedit'){eid=id}
+ else if(a==='pcancel'){eid=null}
+ else if(a==='past'){showPast=!showPast}
+ else if(a==='kprev'||a==='knext'){const q=new Date(kd+'T00:00');q.setDate(q.getDate()+(a==='knext'?1:-1));kd=iso(q)}
+ else if(a==='kadd'){padd={d:kd,t:b.dataset.t};tab='post';render();window.scrollTo(0,0);return}
+ else if(a==='psave'){const x=S.posts.find(p=>p.id===id),ac=S.acc.find(z=>z.id===$('#eda').value);if(x&&ac){const nd=$('#edd').value||x.date,nt=$('#edt').value||x.time;if(nd!==x.date||nt!==x.time){x.done=false;x.off=false}x.date=nd;x.time=nt;x.t=$('#edj').value.trim()||x.t;x.a=ac.id;x.p=ac.p}eid=null}
+ else if(a==='tog'){const k=b.dataset.k;if(op[k])delete op[k];else op[k]=1}
+ else if(a==='paste'){const r=parseSched($('#pz').value),p=$('#zp').value,ac=$('#za').value;let add=0,dup=0;
+  r.ok.forEach(x=>{if(S.posts.some(y=>y.date===x.date&&y.time===x.time&&y.a===ac&&y.t===x.t)){dup++;return}S.posts.push({id:'p'+(S.n++),date:x.date,time:x.time,p:p,a:ac,t:x.t,done:false});add++});
+  parseSched.msg=!add&&!dup?'Tidak ada jadwal yang terbaca. Pastikan ada baris tanggal (contoh: Rabu 23 Des) dan jam di tiap baris.':add+' postingan ditambahkan'+(dup?', '+dup+' dilewati karena sudah ada':'')+(r.bad.length?'. Tidak terbaca: '+r.bad.slice(0,3).join(' | '):'')+'.';
+  if(!add&&!dup){$('#pm').textContent=parseSched.msg;return}}
+ else if(a==='bk'){const t=JSON.stringify(S),e=$('#bk'),m='Kode dibuat. Tekan dan tahan di kotak untuk menyalin.';e.value=t;e.select();rsw=false;try{navigator.clipboard.writeText(t).then(()=>{$('#bm').textContent='Kode sudah disalin. Simpan di catatan atau WhatsApp.'},()=>{$('#bm').textContent=m})}catch(x){$('#bm').textContent=m}return}
+ else if(a==='rs'){const v=$('#bk').value.trim();let o=null;try{o=JSON.parse(v)}catch(x){}if(!o||!Array.isArray(o.slots)||!Array.isArray(o.posts)||!Array.isArray(o.acc)){$('#bm').textContent='Kode tidak valid. Tempel kode secara utuh di kotak.';rsw=false;return}if(!rsw){rsw=true;$('#bm').textContent='Data di perangkat ini akan diganti. Tekan Pulihkan sekali lagi untuk melanjutkan.';return}S=fix(o);rsw=false;save()}
+ else if(a==='addpost'){padd={};S.posts.push({id:'p'+(S.n++),date:$('#pd').value||today(),time:$('#pt').value||'12:00',p:$('#pp').value,a:$('#pa').value,t:$('#pj').value.trim()||'Postingan',done:false})}
+ save();render();
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='rg'){range=t.value;render()}
+ else if(t.id==='fa'){fa=t.value;if(fa){pre=fp();preA=fa}render()}
+ else if(t.id==='sp')$('#sa').innerHTML=accOpts(t.value);
+ else if(t.id==='lp')$('#la').innerHTML=accOpts(t.value);
+ else if(t.id==='pp')$('#pa').innerHTML=accOpts(t.value);
+ else if(t.id==='zp')$('#za').innerHTML=accOpts(t.value);
+ else if(t.id==='kd'){kd=t.value||kd;render()}
+ else if(t.dataset.acc){const a=S.acc.find(x=>x.id===t.dataset.acc);if(a&&t.value.trim()){a.n=t.value.trim();save()}}
+});
+const rd=r=>{try{const o=JSON.parse(r.json);return o&&Array.isArray(o.posts)?o:null}catch(e){return null}};
+function info(m){info.m=m;const e=$('#sy');if(e)e.textContent=m}
+function push(){
+ if(sy!=='on'||!ref)return;
+ clearTimeout(tmr);
+ tmr=setTimeout(async()=>{
+  if(busy){more=true;return}
+  busy=true;
+  try{await ref.set({ts:S.ts||0,json:JSON.stringify(S)});info('Tersimpan otomatis pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){info('Gagal menyimpan otomatis. Pakai kode cadangan manual.')}
+  busy=false;if(more){more=false;push()}
+ },1500);
+}
+async function sync(){
+ try{
+  if(typeof claude==='undefined'||!claude.use){sy='off';info('Data tersimpan di HP ini. Pakai kode cadangan untuk memindahkan data.');return}
+  const db=await claude.use('db'),us=await claude.use('user'),id=us?await us.id():null;
+  if(!db||!id){sy='off';info('Sinkron otomatis belum aktif di tampilan ini. Pakai kode cadangan manual.');return}
+  ref=db.collection('data/users/'+id).doc('app');
+  const sn=await ref.get();
+  if(sn.metadata&&sn.metadata.fromCache){sy='off';info('Belum bisa terhubung ke penyimpanan. Muat ulang halaman.');return}
+  const r=sn.exists?rd(sn.data()):null;
+  sy='on';
+  if(r&&(r.ts||0)>(S.ts||0)){S=fix(r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}info('Data diambil dari penyimpanan akunmu.');render()}
+  else if(!r||(S.ts||0)>(r.ts||0)){info('Menyimpan otomatis...');save()}
+  else info('Tersambung. Data sudah sama.');
+ }catch(e){sy='off';info('Sinkron otomatis gagal. Pakai kode cadangan manual.')}
+}
+async function pull(){
+ try{
+  const sn=await ref.get();if(sn.metadata&&sn.metadata.fromCache)return;
+  const r=sn.exists?rd(sn.data()):null;
+  if(r&&(r.ts||0)>(S.ts||0)){S=fix(r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}info('Data diperbarui dari perangkat lain.');if(!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()}
+ }catch(e){}
+}
+load();render();sync();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sy==='on')pull()});
+setInterval(()=>{const c=auto();if(c&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||''))render()},30000);
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
